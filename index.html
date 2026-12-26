@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPS Test — Click Speed Challenge</title>
+<style>
+:root{--bg:#0b1020;--panel:#141d35;--panel2:#1b2745;--text:#f5f7ff;--muted:#9eabc8;--accent:#7c5cff;--cyan:#36d6e7;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 15% 5%,#25205a 0,transparent 34%),radial-gradient(circle at 90% 20%,#123e55 0,transparent 30%),var(--bg);display:flex;flex-direction:column}
+header{width:min(1120px,92%);margin:0 auto;padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:1.25rem;font-weight:900;letter-spacing:.08em}.brand span{color:var(--cyan)}nav{display:flex;gap:22px;color:var(--muted);font-size:.92rem}nav a{color:inherit;text-decoration:none}nav a:hover{color:white}
+main{width:min(1000px,92%);margin:38px auto 70px;text-align:center}.eyebrow{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase}h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.02;margin:13px 0 14px;letter-spacing:-.055em}h1 em{font-style:normal;color:var(--cyan)}.intro{color:var(--muted);font-size:1.05rem;max-width:600px;margin:0 auto 32px;line-height:1.6}
+.card{background:linear-gradient(145deg,rgba(27,39,69,.96),rgba(16,24,45,.96));border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 25px 80px rgba(0,0,0,.28);max-width:760px;margin:auto}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}.timer-label{color:var(--muted);font-size:.85rem}.times{display:flex;gap:8px;flex-wrap:wrap}.time-btn{border:1px solid var(--line);background:#10182d;color:var(--muted);border-radius:10px;padding:9px 15px;font-weight:750;cursor:pointer}.time-btn.active{background:var(--accent);border-color:var(--accent);color:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:rgba(5,10,24,.35);border:1px solid var(--line);border-radius:15px;padding:14px}.stat strong{display:block;font-size:clamp(1.5rem,4vw,2.1rem);font-weight:900}.stat small{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.1em}
+#clickZone{width:100%;min-height:235px;border:2px dashed rgba(54,214,231,.5);border-radius:20px;background:linear-gradient(135deg,rgba(124,92,255,.18),rgba(54,214,231,.1));color:white;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;cursor:pointer;user-select:none;transition:transform .08s,border-color .2s,background .2s;touch-action:manipulation}#clickZone:active{transform:scale(.99);background:linear-gradient(135deg,rgba(124,92,255,.3),rgba(54,214,231,.18))}#clickZone .big{font-size:1.6rem;font-weight:900}#clickZone .sub{color:#b8c5e2;font-size:.92rem}#clickZone .mouse{font-size:2.3rem}
+.actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}.admin-panel{display:none;margin-top:16px;padding:16px;text-align:left;background:rgba(5,10,24,.5);border:1px solid rgba(124,92,255,.55);border-radius:15px}.admin-panel.open{display:block}.admin-panel h3{margin:0 0 12px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-panel label{display:block;color:var(--muted);font-size:.8rem;margin-bottom:6px}.admin-panel input{width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:#0b1020;color:white}.admin-note{color:var(--muted);font-size:.78rem;margin:12px 0 0}.login-box{display:none;margin:16px auto 0;max-width:420px;text-align:left;padding:18px;border:1px solid var(--line);border-radius:15px;background:rgba(5,10,24,.6)}.login-box.open{display:block}.login-box input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:#0b1020;color:white;margin:8px 0 12px}.login-status{font-size:.85rem;color:#ffb4b4;min-height:1.2em}.admin-status{font-size:.8rem;color:var(--cyan);margin-top:8px}.action{border:0;border-radius:12px;padding:12px 22px;font-weight:850;cursor:pointer;background:var(--accent);color:white}.action.secondary{background:#263451;color:#dce5ff;border:1px solid var(--line)}.hint{color:var(--muted);font-size:.83rem;margin:18px 0 0}.result{display:none;margin-top:18px;padding:16px;border-radius:14px;background:rgba(54,214,231,.1);border:1px solid rgba(54,214,231,.25)}.result strong{color:var(--cyan);font-size:1.3rem}
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px auto 0;max-width:760px;text-align:left}.info article{background:rgba(20,29,53,.7);border:1px solid var(--line);padding:17px;border-radius:16px}.info h3{margin:0 0 7px;font-size:.98rem}.info p{margin:0;color:var(--muted);font-size:.86rem;line-height:1.5}footer{margin-top:auto;text-align:center;padding:25px;color:#71809f;font-size:.8rem}
+@media(max-width:620px){header{padding:20px 0}nav{gap:12px;font-size:.8rem}main{margin-top:25px}.card{padding:17px}.stats{gap:7px}.stat{padding:10px 5px}.stat small{font-size:.65rem}#clickZone{min-height:205px}.info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand">CLICK<span id="secretAdminTrigger" style="cursor:pointer">LAB</span></div><nav><a href="#test">CPS Test</a><a href="#how">How it works</a></nav></header>
+<main>
+  <div class="eyebrow">Mouse speed challenge</div>
+  <h1>How fast can you <em>click?</em></h1>
+  <p class="intro">Test your clicking speed, beat your personal best, and see how many clicks per second you can achieve.</p>
+  <section class="card" id="test">
+    <div class="toprow"><span class="timer-label">CHOOSE TEST DURATION</span><div class="times"><button class="time-btn" data-time="5">5 sec</button><button class="time-btn active" data-time="10">10 sec</button><button class="time-btn" data-time="15">15 sec</button><button class="time-btn" data-time="30">30 sec</button></div></div>
+    <div class="stats">
+      <div class="stat"><strong id="cps">0.00</strong><small>Clicks / sec</small></div>
+      <div class="stat"><strong id="count">0</strong><small>Total clicks</small></div>
+      <div class="stat"><strong id="remaining">10.0</strong><small>Seconds left</small></div>
+    </div>
+    <button id="clickZone" type="button"><span class="mouse">🖱️</span><span class="big" id="zoneTitle">CLICK HERE TO START</span><span class="sub" id="zoneSub">Your timer starts with your first click</span></button>
+    <div class="actions"><button class="action secondary" id="reset">Reset test</button></div>
+    <div class="login-box" id="loginBox">
+      <h3>🔐 Admin login</h3>
+      <label for="adminPassword">Admin password</label>
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password">
+      <div class="actions" style="justify-content:flex-start"><button class="action" id="loginButton">Log in</button></div>
+      <p class="login-status" id="loginStatus"></p>
+    </div>
+    <div class="admin-panel" id="adminPanel">
+      <h3>⚙ Admin controls <span class="admin-status" id="adminStatus">Authenticated</span></h3>
+      <div class="admin-grid">
+        <div><label for="bonusClicks">Add clicks</label><input id="bonusClicks" type="number" min="0" max="100000" value="100"></div>
+        <div><label for="customTime">Set seconds left</label><input id="customTime" type="number" min="0" max="300" value="10"></div>
+      </div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="action" id="addClicks">Add clicks</button>
+        <button class="action secondary" id="finishNow">Finish test</button>
+      </div>
+      <div class="actions" style="justify-content:flex-start"><button class="action secondary" id="logoutButton">Log out</button></div>
+      <p class="admin-note">Admin tools are available only with a valid server-verified session.</p>
+    </div>
+    <div class="result" id="result">Your score: <strong id="finalScore">0.00 CPS</strong> — <span id="message">Nice clicking!</span></div>
+    <p class="hint">Tip: Use your mouse or tap the box on your touchscreen.</p>
+  </section>
+  <section class="info" id="how">
+    <article><h3>⚡ Start clicking</h3><p>Choose a time and click the large test area. Your first click starts the timer.</p></article>
+    <article><h3>🎯 Get your score</h3><p>Your CPS is calculated by dividing your total clicks by the test duration.</p></article>
+    <article><h3>🏆 Beat your best</h3><p>Try again, improve your score, and set a new personal record on this device.</p></article>
+  </section>
+</main>
+<footer>CLICKLAB · The simple mouse clicking speed test</footer>
+<script>
+const zone=document.getElementById('clickZone'), title=document.getElementById('zoneTitle'), sub=document.getElementById('zoneSub');
+const cpsEl=document.getElementById('cps'), countEl=document.getElementById('count'), remEl=document.getElementById('remaining'), result=document.getElementById('result'), finalScore=document.getElementById('finalScore'), message=document.getElementById('message');
+let duration=10, clicks=0, started=false, ended=false, startAt=0, raf=0;
+let best=Number(localStorage.getItem('clicklab-best')||0);
+function setDuration(n){duration=n;document.querySelectorAll('.time-btn').forEach(b=>b.classList.toggle('active',Number(b.dataset.time)===n));reset();}
+function reset(){cancelAnimationFrame(raf);clicks=0;started=false;ended=false;startAt=0;cpsEl.textContent='0.00';countEl.textContent='0';remEl.textContent=duration.toFixed(1);title.textContent='CLICK HERE TO START';sub.textContent='Your timer starts with your first click';result.style.display='none';zone.disabled=false;}
+function tick(){if(!started||ended)return;const elapsed=(performance.now()-startAt)/1000;const left=Math.max(0,duration-elapsed);remEl.textContent=left.toFixed(1);cpsEl.textContent=(clicks/Math.max(elapsed,.001)).toFixed(2);if(left<=0){finish();return;}raf=requestAnimationFrame(tick);}
+function finish(){ended=true;cancelAnimationFrame(raf);const score=clicks/duration;cpsEl.textContent=score.toFixed(2);remEl.textContent='0.0';title.textContent='TEST COMPLETE!';sub.textContent='Press reset to try again';finalScore.textContent=score.toFixed(2)+' CPS';if(score>best){best=score;localStorage.setItem('clicklab-best',String(best));message.textContent='New personal best!';}else{message.textContent='Best score: '+best.toFixed(2)+' CPS';}result.style.display='block';}
+zone.addEventListener('click',()=>{if(ended)return;if(!started){started=true;startAt=performance.now();title.textContent='KEEP CLICKING!';sub.textContent='You’ve got this!';raf=requestAnimationFrame(tick);}clicks++;countEl.textContent=clicks;});
+document.querySelectorAll('.time-btn').forEach(b=>b.addEventListener('click',()=>setDuration(Number(b.dataset.time))));
+document.getElementById('reset').addEventListener('click',reset);
+const loginBox=document.getElementById('loginBox');
+const adminPanel=document.getElementById('adminPanel');
+const loginStatus=document.getElementById('loginStatus');
+async function checkAdminSession(){
+  try{
+    const r=await fetch('/.netlify/functions/admin-auth?action=session',{credentials:'same-origin'});
+    const data=await r.json();
+    if(data.authenticated){adminPanel.classList.add('open');loginBox.classList.remove('open');}
+    else{adminPanel.classList.remove('open');}
+  }catch(e){adminPanel.classList.remove('open');}
+}
+document.getElementById('secretAdminTrigger').addEventListener('click',()=>{
+  if(adminPanel.classList.contains('open')){adminPanel.classList.remove('open');}
+  else{loginBox.classList.toggle('open');}
+});
+async function loginAdmin(){
+  loginStatus.textContent='Checking…';
+  try{
+    const r=await fetch('/.netlify/functions/admin-auth?action=login',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      credentials:'same-origin',body:JSON.stringify({password:document.getElementById('adminPassword').value})
+    });
+    const data=await r.json();
+    if(!r.ok||!data.ok){loginStatus.textContent=data.error||'Login failed.';return;}
+    loginStatus.textContent='';
+    document.getElementById('adminPassword').value='';
+    loginBox.classList.remove('open');adminPanel.classList.add('open');
+  }catch(e){loginStatus.textContent='Could not reach the login server. Deploy the site to Netlify first.';}
+}
+document.getElementById('loginButton').addEventListener('click',loginAdmin);
+document.getElementById('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')loginAdmin();});
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+  await fetch('/.netlify/functions/admin-auth?action=logout',{method:'POST',credentials:'same-origin'});
+  adminPanel.classList.remove('open');loginBox.classList.add('open');
+});
+checkAdminSession();
+document.getElementById('addClicks').addEventListener('click',()=>{
+  if(ended)return;
+  const bonus=Math.max(0,Math.min(100000,Number(document.getElementById('bonusClicks').value)||0));
+  if(!started){started=true;startAt=performance.now();title.textContent='ADMIN MODE ACTIVE';sub.textContent='Keep clicking or use the admin controls';raf=requestAnimationFrame(tick);}
+  clicks+=bonus;countEl.textContent=clicks;
+  const elapsed=Math.max((performance.now()-startAt)/1000,.001);
+  cpsEl.textContent=(clicks/elapsed).toFixed(2);
+});
+document.getElementById('customTime').addEventListener('change',()=>{
+  const seconds=Math.max(0,Math.min(300,Number(document.getElementById('customTime').value)||0));
+  if(started&&!ended){
+    duration=(performance.now()-startAt)/1000+seconds;
+    remEl.textContent=seconds.toFixed(1);
+  }
+});
+document.getElementById('finishNow').addEventListener('click',()=>{
+  if(!started){started=true;startAt=performance.now();}
+  if(!ended)finish();
+});
+reset();
+</script>
+</body>
+</html>
